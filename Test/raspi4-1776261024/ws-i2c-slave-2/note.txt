@@ -1,0 +1,7 @@
+sudo apt install -y libgpiod-dev gpiod
+
+piomon -c gpiochip0 4
+gcc -o i2c_slave_test i2c_slave_test.c -lgpiod -lpthread
+
+sudo ./i2c_slave_test
+sudo ./i2c_slave_test 2>&1 | tee run_log.txt

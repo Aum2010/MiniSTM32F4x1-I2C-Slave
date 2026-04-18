@@ -1,0 +1,22 @@
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+========== I2C Slave Test ==========
+[WHO_AM_I]    read=0xAB PASS
+[R Guard]     WHO_AM_I after write=0xAB PASS
+[CONFIG R/W]  read=0xA5 PASS
+[THRESHOLD]   H=0x07 L=0xD0 => 2000 PASS
+[W Guard]     RESET read=0x00 PASS
+[Post-Reset]  WHO_AM_I=0xAB PASS
+[Burst]       STATUS=0x00 DATA=0 (0x0000)
+====================================
+                                    Result: 7/7 passed
+
+DRDY! DATA = -21467 (0xAC25)
+DRDY! DATA = -20967 (0xAE19)
+DRDY! DATA = -20467 (0xB00D)
